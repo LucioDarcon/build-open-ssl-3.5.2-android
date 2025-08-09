@@ -1,0 +1,20 @@
+BUILD OPENSSL FOR ANDROID
+
+export ANDROID_NDK_ROOT=/home/kali/Downloads/android-ndk-r21e/
+export PATH=$ANDROID_NDK_ROOT/toolchains/llvm/prebuilt/linux-x86_64/bin:$PATH
+
+# Método mais garantido (editando Makefile)
+export LDFLAGS="-Wl,-z,max-page-size=16384 -Wl,-z,common-page-size=16384"
+./Configure android-arm64 -D__ANDROID_API__=23 --prefix=/home/kali/Downloads/openssl-openssl-3.5.2/build/
+
+# Editar Makefile manualmente (se necessário)
+sed -i '/^LDFLAGS=/ s/$/ -Wl,-z,max-page-size=16384 -Wl,-z,common-page-size=16384/' Makefile
+
+make clean
+make
+make install
+
+
+____________________________________________________________________________
+
+https://github.com/openssl/openssl/blob/master/NOTES-ANDROID.md
